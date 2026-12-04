@@ -1,0 +1,9 @@
+order_id,location,deadline_min,service_min,weight_kg
+O1,D,165,5,4
+O2,B,110,5,4
+O3,A,65,5,5
+O4,F,100,5,3
+O5,G,120,5,5
+O6,I,210,5,2
+O7,E,120,5,6
+O8,C,100,5,8

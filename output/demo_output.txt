@@ -1,0 +1,147 @@
+
+================================================================
+ 1. DELIVERY NETWORK
+================================================================
+Locations: 12   Roads: 22   Connected parts: 1
+  W Sector 62 Hub        -> A(4.4 km), B(5 km), D(5.5 km), G(4.4 km), H(5.2 km)
+  A Sector 18 Market     -> B(3.5 km), C(6.6 km), E(3.9 km), F(3.9 km), W(4.4 km)
+  B Botanical Garden     -> A(3.5 km), F(3.9 km), H(5 km), W(5 km)
+  C Sector 137           -> A(6.6 km), D(3.9 km), E(5 km), I(5 km)
+  D Sector 76            -> C(3.9 km), G(6.6 km), I(6.1 km), J(5 km), K(5 km), W(5.5 km)
+  E Sector 50            -> A(3.9 km), C(5 km)
+  F Film City            -> A(3.9 km), B(3.9 km)
+  G Sector 120           -> D(6.6 km), H(6.1 km), K(3.9 km), W(4.4 km)
+  H Sector 15A           -> B(5 km), G(6.1 km), W(5.2 km)
+  I Pari Chowk           -> C(5 km), D(6.1 km), J(3.9 km)
+  J Alpha 1 Greater Noida -> D(5 km), I(3.9 km), K(7.1 km)
+  K Sector 93            -> D(5 km), G(3.9 km), J(7.1 km)
+
+================================================================
+ 2. SHORTEST PATH  W -> J
+================================================================
+Route   : W(Sector 62 Hub) -> D(Sector 76) -> J(Alpha 1 Greater Noida)
+Distance: 10.5 km   Approx. time: 25 min
+
+================================================================
+ 2. SHORTEST PATH  F -> I
+================================================================
+Route   : F(Film City) -> A(Sector 18 Market) -> C(Sector 137) -> I(Pari Chowk)
+Distance: 15.5 km   Approx. time: 37 min
+
+================================================================
+ 2. SHORTEST PATH  W -> X
+================================================================
+Error: Unknown location 'X'
+
+================================================================
+ 3. SHORTEST DISTANCE FROM DEPOT TO EVERY LOCATION
+================================================================
+Loc Name                      km  Path
+W   Sector 62 Hub            0.0  W
+A   Sector 18 Market         4.4  W-A
+G   Sector 120               4.4  W-G
+B   Botanical Garden         5.0  W-B
+H   Sector 15A               5.2  W-H
+D   Sector 76                5.5  W-D
+E   Sector 50                8.3  W-A-E
+F   Film City                8.3  W-A-F
+K   Sector 93                8.3  W-G-K
+C   Sector 137               9.4  W-D-C
+J   Alpha 1 Greater Noida   10.5  W-D-J
+I   Pari Chowk              11.6  W-D-I
+
+================================================================
+ 4. GREEDY ROUTE - NEAREST NEIGHBOUR
+================================================================
+Order Loc  Arrive(min) Deadline  Late  Status
+O3    A             11       65     0  ON TIME
+O2    B             24      110     0  ON TIME
+O4    F             38      100     0  ON TIME
+O7    E             62      120     0  ON TIME
+O8    C             79      100     0  ON TIME
+O1    D             93      165     0  ON TIME
+O6    I            113      210     0  ON TIME
+O5    G            149      120    29  LATE
+Total distance: 51.7 km | Total time: 164 min | Late: 1 | Unreachable: 0
+Estimated fuel cost: Rs 465 (Rs 9/km)
+Full path: W -> A -> B -> F -> A -> E -> C -> D -> I -> D -> G -> W
+
+================================================================
+ 5. GREEDY SCHEDULE - EARLIEST DEADLINE FIRST
+================================================================
+Order Loc  Arrive(min) Deadline  Late  Status
+O3    A             11       65     0  ON TIME
+O4    F             25      100     0  ON TIME
+O8    C             55      100     0  ON TIME
+O2    B             84      110     0  ON TIME
+O5    G            112      120     0  ON TIME
+O7    E            147      120    27  LATE
+O1    D            174      165     9  LATE
+O6    I            193      210     0  ON TIME
+Total distance: 77.6 km | Total time: 226 min | Late: 2 | Unreachable: 0
+Estimated fuel cost: Rs 698 (Rs 9/km)
+Full path: W -> A -> F -> A -> C -> A -> B -> W -> G -> W -> A -> E -> C -> D -> I -> D -> W
+
+================================================================
+ 5b. OPTIMIZED - NEAREST NEIGHBOUR + LOCAL SEARCH (2-opt + relocate)
+================================================================
+Order Loc  Arrive(min) Deadline  Late  Status
+O2    B             12      110     0  ON TIME
+O4    F             26      100     0  ON TIME
+O3    A             41       65     0  ON TIME
+O7    E             55      120     0  ON TIME
+O8    C             72      100     0  ON TIME
+O5    G            102      120     0  ON TIME
+O1    D            123      165     0  ON TIME
+O6    I            143      210     0  ON TIME
+Total distance: 56.5 km | Total time: 176 min | Late: 0 | Unreachable: 0
+Estimated fuel cost: Rs 509 (Rs 9/km)
+Full path: W -> B -> F -> A -> E -> C -> D -> G -> D -> I -> D -> W
+Local search: 4 improvement rounds in 1.7 ms
+Check vs brute force (8! = 40320 routes, 405 ms): best = 56.5 km, 0 late -> optimized route is OPTIMAL
+
+SUMMARY
+Strategy                               km  Late  Late min  Time(min)  Fuel Rs
+Nearest Neighbour (greedy)           51.7     1        29        164      465
+Earliest Deadline First (greedy)     77.6     2        36        226      698
+NN + Local Search (optimized)        56.5     0         0        176      509
+Recommended: NN + Local Search - all orders on time
+Saved: output/route_nearest_neighbour.png, route_edf.png, route_optimized.png, strategy_compare.png
+
+================================================================
+ 6. VEHICLE ASSIGNMENT (greedy, 3 vehicles, capacity 16 kg)
+================================================================
+Vehicle 1: load 12 kg | orders O2, O8 | 24.5 km | late 0
+   path: W -> B -> A -> C -> D -> W
+Vehicle 2: load 13 kg | orders O1, O7, O4 | 30.5 km | late 0
+   path: W -> D -> C -> E -> A -> F -> A -> W
+Vehicle 3: load 12 kg | orders O3, O5, O6 | 37.5 km | late 0
+   path: W -> A -> W -> G -> D -> I -> D -> W
+
+================================================================
+ 7. VISUALIZE SHORTEST PATH F -> J
+================================================================
+Saved: output/path_F_J.png
+
+================================================================
+ 9. ADD ROAD W - Z (4 km)
+================================================================
+Error: Unknown location 'Z'
+
+================================================================
+ 9. ADD ROAD H - G (-3 km)
+================================================================
+Error: Distance must be positive, got -3.0
+
+================================================================
+ 8. BENCHMARK: DIJKSTRA HEAP vs ARRAY
+================================================================
+     V      E  Heap (ms)  Array (ms)  Speed-up  Mem (KB)  Same result
+--------------------------------------------------------------------
+   100    200       0.07        0.16      2.3x      17.5         True
+   250    500       0.19        0.79      4.2x      26.6         True
+   500   1000       0.42        2.81      6.8x      78.3         True
+  1000   2000       1.03       13.74     13.4x     111.8         True
+  2000   4000       1.85       44.50     24.1x     320.0         True
+  4000   8000       5.64      247.75     43.9x     462.0         True
+Saved: output/benchmark.png

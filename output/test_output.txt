@@ -1,0 +1,28 @@
+test_empty_order_list (test_system.BoundaryCases.test_empty_order_list) ... ok
+test_order_heavier_than_capacity (test_system.BoundaryCases.test_order_heavier_than_capacity) ... ok
+test_same_source_and_target (test_system.BoundaryCases.test_same_source_and_target) ... ok
+test_single_node_graph (test_system.BoundaryCases.test_single_node_graph) ... ok
+test_two_nodes_one_road (test_system.BoundaryCases.test_two_nodes_one_road) ... ok
+test_components_detected (test_system.DisconnectedCases.test_components_detected) ... ok
+test_connect_then_reachable (test_system.DisconnectedCases.test_connect_then_reachable) ... ok
+test_unreachable_order_flagged (test_system.DisconnectedCases.test_unreachable_order_flagged) ... ok
+test_unreachable_returns_inf (test_system.DisconnectedCases.test_unreachable_returns_inf) ... ok
+test_duplicate_location (test_system.InvalidCases.test_duplicate_location) ... ok
+test_negative_distance (test_system.InvalidCases.test_negative_distance) ... ok
+test_non_numeric_distance (test_system.InvalidCases.test_non_numeric_distance) ... ok
+test_self_loop (test_system.InvalidCases.test_self_loop) ... ok
+test_unknown_location (test_system.InvalidCases.test_unknown_location) ... ok
+test_zero_vehicles (test_system.InvalidCases.test_zero_vehicles) ... ok
+test_all_orders_scheduled (test_system.ValidCases.test_all_orders_scheduled) ... ok
+test_edf_order (test_system.ValidCases.test_edf_order) ... ok
+test_heap_and_array_agree (test_system.ValidCases.test_heap_and_array_agree) ... ok
+test_known_shortest_path (test_system.ValidCases.test_known_shortest_path) ... ok
+test_load_sample_network (test_system.ValidCases.test_load_sample_network) ... ok
+test_local_search_not_worse_and_optimal (test_system.ValidCases.test_local_search_not_worse_and_optimal) ... ok
+test_vehicle_capacity_respected (test_system.ValidCases.test_vehicle_capacity_respected) ... ok
+test_random_graphs_agree (test_system.VaryingSizes.test_random_graphs_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.389s
+
+OK

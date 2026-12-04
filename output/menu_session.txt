@@ -1,0 +1,66 @@
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: From id: To id: 
+================================================================
+ 2. SHORTEST PATH  W -> J
+================================================================
+Route   : W(Sector 62 Hub) -> D(Sector 76) -> J(Alpha 1 Greater Noida)
+Distance: 10.5 km   Approx. time: 25 min
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: From id: To id: 
+================================================================
+ 2. SHORTEST PATH  W -> Q
+================================================================
+Error: Unknown location 'Q'
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: Vehicles: Capacity kg: 
+================================================================
+ 6. VEHICLE ASSIGNMENT (greedy, 3 vehicles, capacity 16.0 kg)
+================================================================
+Vehicle 1: load 12 kg | orders O2, O8 | 24.5 km | late 0
+   path: W -> B -> A -> C -> D -> W
+Vehicle 2: load 13 kg | orders O1, O7, O4 | 30.5 km | late 0
+   path: W -> D -> C -> E -> A -> F -> A -> W
+Vehicle 3: load 12 kg | orders O3, O5, O6 | 37.5 km | late 0
+   path: W -> A -> W -> G -> D -> I -> D -> W
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: Invalid choice, enter 0-9
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: Vehicles: Error: please enter a valid number
+
+====== SMART DELIVERY ROUTE OPTIMIZATION SYSTEM ======
+1. Show delivery network          6. Assign orders to vehicles
+2. Shortest path between 2 places 7. Visualize a shortest path
+3. Distances from depot           8. Benchmark (graph sizes)
+4/5. Plan route + schedule        9. Add a road
+0. Exit
+Enter choice: Goodbye!
